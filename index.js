@@ -28,7 +28,7 @@ app.post('/submit', (req, res) => {
     res.redirect('/');
 });
 
-const PORT = process.env.PORT || 48077;
+const PORT = process.env.PORT || 8080;
 
 // Listen on a port
 app.listen(PORT, function() {
