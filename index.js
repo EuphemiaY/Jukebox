@@ -23,7 +23,7 @@ app.get('/', function(req, res) {
 });
 
 app.post('/submit', (req, res) => {
-    console.log(req.body)
+    // console.log(req.body)
     console.log('Song: ' + req.body.Song);
     res.redirect('/');
 });
