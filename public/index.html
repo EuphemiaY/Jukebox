@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+    <input type="text" id="getValues" value=" " />
+    <button onclick="yes()" >press here</button>
+    
+    <script>
+        function yes(){
+            var originalValue = document.getElementById("getValues").value;
+            console.log("The value in the text box is = " + originalValue);
+            
+            // Hopefully this sends the data
+            let data = {Song: originalValue};
+            console.log(data);
+
+            fetch("/submit", {
+            method: "POST",
+            headers: {'Content-Type': 'application/json',
+                     'Accept':'application/json'
+            }, 
+            body: JSON.stringify(data)
+            }).then(res => {
+            console.log("Request complete! response:", res);
+            });
+        }
+    </script>
+</body>
