@@ -2,18 +2,22 @@
 <html lang="en">
 
 <body>
-    <input type="text" id="getValues" value=" " />
-    <button onclick="yes()" >press here</button>
-    
+    <h1>Type a song down below :P</h1>
+    <form action="/queue" id="music" onsubmit="yes()">
+        <input type="text" id="getValues" placeholder="Music!"/>
+        <input type="submit"/>
+    </form>
+
     <script>
         function yes(){
             var originalValue = document.getElementById("getValues").value;
-            console.log("The value in the text box is = " + originalValue);
+            // console.log("The value in the text box is = " + originalValue);
             
             // Hopefully this sends the data
             let data = {Song: originalValue};
-            console.log(data);
+            // console.log(data);
 
+            // Sending the song as a POST request
             fetch("/submit", {
             method: "POST",
             headers: {'Content-Type': 'application/json',
@@ -23,6 +27,13 @@
             }).then(res => {
             console.log("Request complete! response:", res);
             });
+
+            // being evil and using replace instead
+            window.location.href = '/queue';
+        }
+
+        function Work(){
+            window.location.href = '/queue';
         }
     </script>
 </body>

@@ -1,0 +1,19 @@
+doctype html
+html(lang="en")
+  head
+    title Pug Example
+  body
+    main
+      h1 The playlist from the public
+      p test
+      .container
+        table.table 
+          tr 
+            th Number in queue 
+            th Song Name 
+          tbody 
+          each song in queue 
+            tr 
+              td= song.id
+              td= song.song_name
+
